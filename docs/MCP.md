@@ -16,17 +16,17 @@ MCP gives the **coding agent** tools while building. The product itself does not
 {
   "servers": {
     "gemini-docs": {"type": "http", "url": "https://gemini-api-docs-mcp.dev"},
-    "playwright": {"type": "stdio", "command": "npx", "args": ["@playwright/mcp@latest"]},
+    "playwright": {"type": "stdio", "command": "docker", "args": ["run", "-i", "--rm", "--init", "--network=host", "mcr.microsoft.com/playwright/mcp"]},
     "github": {"type": "http", "url": "https://api.githubcopilot.com/mcp/"}
   }
 }
 ```
 
-Pin a version instead of `@latest` once it works.
+Pin an image tag once it works. The app is at `http://localhost:3100`.
 
 ## Database access
 
-Use `psql` with a read-only role instead of a database MCP server:
+Use `docker compose exec db psql -U agent_ro -d drawing` with a read-only role instead of a database MCP server:
 
 ```sql
 CREATE ROLE agent_ro LOGIN PASSWORD 'local-only';

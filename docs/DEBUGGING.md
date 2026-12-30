@@ -4,13 +4,15 @@ The first table lists **expected** pitfalls. Add real problems to the log below 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `port is already allocated` | Another PostgreSQL | Use port 5433 as in `compose.yaml` |
+| `port is already allocated` | Another app uses the port (3000 is taken on the owner's laptop) | Change `WEB_PORT` or `API_PORT` in `.env` |
 | Password rejected after editing `.env` | Old database volume | `docker compose down -v && docker compose up -d db` (**deletes local data**) |
-| `uv: command not found` | uv not installed | See `SETUP.md` |
+| `ModuleNotFoundError` in a container | Packages not installed in the volume | `docker compose run --rm --no-deps api uv sync --all-packages` |
+| `next: not found` | Node packages not installed | `docker compose run --rm --no-deps web pnpm install` |
+| Permission denied in a container | Your UID is not 1000 | See `SETUP.md` |
 | Jobs stay `queued` | Worker not running or queue schema missing | Start the worker; run migrations |
 | Alembic "multiple heads" | Two migration branches | `alembic merge heads` |
 | Answer arrives all at once | Proxy buffering or compressing SSE | Disable buffering and compression for that route |
-| 401 right after login | `COOKIE_SECURE=true` on http | Set `false` locally |
+| Admin unlock does not stick | `COOKIE_SECURE=true` on http | Set `false` locally |
 | No sound | Autoplay blocked | Start audio from the Play click |
 | No Nepali voice | Browser lacks it | Use server TTS or captions |
 | Mic button missing | No `SpeechRecognition` | Type the question |
@@ -19,7 +21,7 @@ The first table lists **expected** pitfalls. Add real problems to the log below 
 | Drawing upside down | Y axis not flipped | Flip only in the renderer |
 | Text mirrored | Flip applied to labels | Transform positions, not text |
 | Tangent solver fails | Impossible parameters | Validate circle distance in the parameter model |
-| TS types out of date | API changed | `pnpm --filter web gen:api` |
+| TS types out of date | API changed | `docker compose run --rm web pnpm --filter web gen:api` |
 
 ## Steps when something breaks
 
@@ -32,10 +34,10 @@ The first table lists **expected** pitfalls. Add real problems to the log below 
 
 ```bash
 docker compose down -v
-rm -rf .venv node_modules apps/web/node_modules apps/web/.next var
+docker compose build --no-cache
 ```
 
-Then follow "First run" in `SETUP.md`.
+Volumes hold the database, Python packages and Node packages, so this removes all of them. Then follow "First run" in `SETUP.md`.
 
 ## Log
 
