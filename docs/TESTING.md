@@ -5,12 +5,12 @@ The main risk is a **wrong drawing that looks right**, so most tests are about g
 | Level | Tool | Covers |
 |---|---|---|
 | Unit and property | pytest, Hypothesis | Geometry, solvers, expression parser |
-| Integration | pytest + real PostgreSQL | API, auth, permissions, limits |
+| Integration | pytest + real PostgreSQL | API, visitor isolation, admin key, limits, budget caps |
 | Component | Vitest | Timeline and renderer logic |
 | End to end | Playwright | Map → lesson → ask → history |
 | AI evaluation | Script, run by hand | Parse and compose accuracy on past-paper questions |
 
-No test calls a real AI model (`AI_PROVIDER=fake`). The evaluation script is the only exception and is never part of CI.
+All tests run in containers (commands in `SETUP.md`). No test calls a real AI model (`AI_PROVIDER=fake`). The evaluation script is the only exception and is never part of CI.
 
 ## Examples (target shape; module names follow ARCHITECTURE.md)
 
@@ -37,7 +37,7 @@ def test_divide_equal(length, parts):
 API test:
 
 ```python
-async def test_other_user_cannot_read_session(client_a, client_b, lesson):
+async def test_other_visitor_cannot_read_session(client_a, client_b, lesson):
     created = await client_a.post(f"/api/v1/lessons/{lesson.id}/sessions", json={})
     response = await client_b.get(f"/api/v1/lesson-sessions/{created.json()['id']}/replay")
     assert response.status_code == 404
@@ -72,4 +72,5 @@ test("student watches a lesson", async ({ page }) => {
 - [ ] Dimensions correct at default, minimum and maximum.
 - [ ] Line types and labels correct.
 - [ ] Step order teachable; narration matches what is drawn.
+- [ ] Hindi and Nepali narration read correctly to a person who speaks them.
 - [ ] Fits the sheet without overlapping labels.

@@ -28,6 +28,15 @@ Status: plan approved. `/chatend` not yet received.
 - The plan was approved: copy the documents into the project, commit, and push to GitHub. No application code yet.
 - The user created the private repository `upendrasinghdhami43-807/DrawingAutomation`; the documents were pushed over SSH.
 
+## Chat 4: decisions
+
+- Keep a progress folder so another agent can continue if tokens run out halfway.
+- Run everything with Docker, not the tools installed on the laptop.
+- Free to use, no sign-in, no payment gateway.
+- Hindi, Nepali and English.
+- AI budget 2 to 5 US dollars per month.
+- About 10 to 20 users.
+
 ## Decisions proposed (open to change)
 
 | Topic | Proposal | Why |
@@ -44,10 +53,9 @@ Status: plan approved. `/chatend` not yet received.
 ## Findings
 
 - 6 PDFs in `Drawing notes/`; the solution manual has 89 pages and gives the topic map and marks.
-- SSH authenticates as `upendrasinghdhami43-807`; `gh` is not logged in.- Gemini API terms require age 18+.
+- SSH authenticates as `upendrasinghdhami43-807`; `gh` is not logged in.
+- Gemini API terms require age 18+.
 
 ## Questions for the user
 
 1. Do you have permission to show the notes to other students?
-2. English voice first, then Nepali and Hindi?
-3. Any monthly AI budget limit?

@@ -1,14 +1,14 @@
 # Implementation plan
 
-Do tasks in order. One task = one commit = one push. A task is done only when its **check** passes; then tick the box.
+Do tasks in order. Small commits, each pushed; a task may need several. A task is done only when its **check** passes; then tick the box. Record progress in [`../progress/`](../progress/README.md) before and during each task. Run everything in Docker ([SETUP.md](SETUP.md)).
 
 ## Phase 0: Foundation
 - [x] 0.1 `git init`; `.gitignore` first (must ignore `Drawing notes/`, `*.pdf`, `.env`, `node_modules/`, `.venv/`, `var/`). Check: `git status` shows no PDF.
 - [x] 0.2 Copy planning docs, create the private GitHub repo `DrawingAutomation`, add the SSH remote, push. Check: files visible on GitHub.
-- [ ] 0.3 uv workspace with `contracts`, `api`, `drawing`; `/healthz` in both services. Check: both return 200.
-- [ ] 0.4 pnpm + Next.js app in `apps/web`. Check: home page builds.
-- [ ] 0.5 `compose.yaml` with PostgreSQL, `.env.example`, config classes. Check: api connects.
-- [ ] 0.6 Ruff, Pyright, pytest, ESLint, Vitest and GitHub Actions CI. Check: CI green.
+- [ ] 0.3 `docker/python.Dockerfile`, `compose.yaml`, uv workspace with `contracts`, `api`, `drawing`; `/healthz` in both services. Check: both return 200 from containers.
+- [ ] 0.4 `docker/web.Dockerfile` and a Next.js app in `apps/web`. Check: home page loads on port 3100.
+- [ ] 0.5 PostgreSQL service, `.env.example`, config classes. Check: api connects.
+- [ ] 0.6 Ruff, Pyright, pytest, ESLint, Vitest in containers, and GitHub Actions CI using the same Compose commands. Check: CI green.
 
 ## Phase 1: Engine core (core objective)
 - [ ] 1.1 Contracts: `ConstructionPlan`, `LessonScript`. Check: example in `DRAWING_ENGINE.md` validates.
@@ -16,7 +16,7 @@ Do tasks in order. One task = one commit = one push. A task is done only when it
 - [ ] 1.3 Geometry primitives and intersections. Check: property tests.
 - [ ] 1.4 Evaluator and timeline durations. Check: trisect plan produces correct D and C.
 - [ ] 1.5 Checks module. Check: a deliberately wrong plan fails.
-- [ ] 1.6 Solvers `lines.trisect`, `lines.divide_equal`, `lines.divide_ratio`; `/v1/solve`. Check: tests across parameter ranges.
+- [ ] 1.6 Solvers `lines.trisect`, `lines.divide_equal`, `lines.divide_ratio` with `en`, `hi`, `ne` narration; `/v1/solve`. Check: tests across parameter ranges and all three languages present.
 
 ## Phase 2: Whiteboard player
 - [ ] 2.1 Static SVG renderer with sheet, line styles, labels. Check: trisect fixture renders like the manual.
@@ -25,11 +25,11 @@ Do tasks in order. One task = one commit = one push. A task is done only when it
 - [ ] 2.4 Zoom, pan, fit, scale selection. Check: 100 mm is 100 sheet units at 1:1.
 - [ ] 2.5 Ruler, compass and set-square overlays. Check: visual review.
 
-## Phase 3: Catalogue and accounts → **Milestone 1: click a question, watch it draw**
-- [ ] 3.1 Migrations for users and catalogue; seed from `data/catalogue`. Check: seed twice, no duplicates.
-- [ ] 3.2 Register, login, logout, delete; argon2; rate limit. Check: security tests.
+## Phase 3: Catalogue and visitors → **Milestone 1: click a question, watch it draw**
+- [ ] 3.1 Migrations for visitors and catalogue; seed from `data/catalogue`. Check: seed twice, no duplicates.
+- [ ] 3.2 Visitor cookie, `/me`, delete my data, admin key unlock, rate limits. Check: security tests.
 - [ ] 3.3 Catalogue and lesson endpoints with content-hash cache. Check: second call returns 200 and no new row.
-- [ ] 3.4 Generate TypeScript types; topic map and question list UI.
+- [ ] 3.4 Generate TypeScript types; language switch (`en`, `hi`, `ne`); topic map and question list UI.
 - [ ] 3.5 Lesson page. Check: end-to-end test from map to finished drawing.
 - [ ] 3.6 Admin question editor and publish action.
 
@@ -43,9 +43,9 @@ Do tasks in order. One task = one commit = one push. A task is done only when it
 
 ## Phase 5: Voice
 - [ ] 5.1 AI provider interface with fake provider.
-- [ ] 5.2 TTS endpoint, audio cache, `ai_calls` logging, daily budget.
+- [ ] 5.2 TTS endpoint, audio cache, `ai_calls` logging, monthly and daily budget caps, 18+ tick. Check: a call over budget is refused.
 - [ ] 5.3 Synchronised playback and captions, browser-speech fallback.
-- [ ] 5.4 Nepali and Hindi narration with human spot check.
+- [ ] 5.4 Hindi, Nepali and English voice, with a human check of Hindi and Nepali narration.
 
 ## Phase 6: Ask and history
 - [ ] 6.1 `/v1/answer` and SSE relay.

@@ -25,7 +25,7 @@ Risks:          security, cost, accuracy
 8. Update the affected docs and tick the task.
 9. Commit and push.
 
-Skip steps that do not apply.
+Skip steps that do not apply. Before starting and after each step, update `../progress/STATUS.md`.
 
 ## Adding a solver
 
