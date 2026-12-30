@@ -15,6 +15,16 @@ services:
       NEXT_TELEMETRY_DISABLED: "1"
     init: true
 
+  manual-pages:
+    profiles: [tools]
+    image: ghcr.io/astral-sh/uv:python3.13-trixie-slim
+    user: "1000:1000"
+    working_dir: /app
+    environment:
+      HOME: /tmp
+    volumes: [".:/app"]
+    command: uv run --no-project --with pypdfium2 --with pillow python scripts/render_manual_pages.py
+
 volumes:
   node_modules:
   web_node_modules:
