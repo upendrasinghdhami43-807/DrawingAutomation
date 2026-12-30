@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-app: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-line: #d1d5db;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --font-sans: var(--font-inter), var(--font-devanagari), sans-serif;
+}
+
+body {
+  background: var(--color-app);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-sm font-medium hover:bg-gray-50 active:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-primary bg-primary text-white hover:bg-primary-hover active:bg-primary-hover;
+  }
+  .btn-on {
+    @apply border-primary bg-blue-50 text-primary;
+  }
+  .btn-icon {
+    @apply min-w-11 justify-center px-0;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .dialog {
+    @apply m-auto w-[min(92vw,28rem)] rounded-xl border border-line bg-surface p-5 text-ink backdrop:bg-black/40;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: fixed;
+    inset: 0;
+    border: 0;
+  }
+}
