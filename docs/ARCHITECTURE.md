@@ -15,7 +15,8 @@
 | AI | Gemini through `google-genai`, behind a provider interface | Low cost; replaceable |
 | 3D (Phase 9) | build123d (OpenCascade) | Exact hidden-line projection and sections |
 | PDF pages | pypdfium2 | Permissive licence |
-| Tooling | uv, pnpm, Ruff, Pyright, pytest, Vitest, Playwright | |
+| Tooling | uv, pnpm, Ruff, Pyright, pytest, Vitest, Playwright | All run inside Docker |
+| Languages in the UI | next-intl with `en`, `hi`, `ne` message files | Hindi, Nepali, English |
 
 TypeScript stays on 5.x because `openapi-typescript` 7 requires it.
 
@@ -38,7 +39,7 @@ Versions checked on 30 December 2026: FastAPI 0.170, Pydantic 2.14, SQLAlchemy 2
 Boundaries:
 
 - **web** renders and animates. It never calls Gemini and holds no secrets.
-- **api** owns users, the catalogue, lessons, files and the database. It is the only public backend.
+- **api** owns visitors, the catalogue, lessons, files and the database. It is the only public backend.
 - **drawing** owns geometry and AI. Stateless, internal network only, only holder of `GEMINI_API_KEY`.
 - **worker** runs slow jobs (uploads, bulk TTS, page rendering).
 
@@ -47,6 +48,8 @@ Boundaries:
 ```
 DrawingAutomation/
   AGENTS.md  README.md  chatwithuser.md  .env.example  compose.yaml
+  docker/                 python.Dockerfile  web.Dockerfile
+  progress/               handoff notes for the next agent
   pyproject.toml          uv workspace
   pnpm-workspace.yaml
   apps/web/src/
@@ -86,8 +89,9 @@ The player is a pure function: `render(script, timeMs)`. Zustand holds `timeMs`,
 
 ## Scaling and future subjects
 
-- web, api, drawing and worker are stateless containers: add replicas.
+- About 10 to 20 users: one small server running Docker Compose is enough. Keep it that simple until real load says otherwise.
+- web, api, drawing and worker are stateless containers: add replicas when needed.
 - Cache scripts and audio by content hash, so cost does not grow with the number of students.
-- Start on one server with Docker Compose. Later: managed PostgreSQL, object storage with CDN, separate worker hosts.
-- A new subject adds: rows in `subjects`/`chapters`/`topics`, solvers or generators, a new action namespace (`dsa.*`, `code.*`) and a renderer for it. Auth, player timeline, Q&A, voice, history and admin are reused.
+- Later: managed PostgreSQL, object storage with CDN, separate worker hosts.
+- A new subject adds: rows in `subjects`/`chapters`/`topics`, solvers or generators, a new action namespace (`dsa.*`, `code.*`) and a renderer for it. Visitor history, player timeline, Q&A, voice and admin are reused.
 - Running student Java code needs an isolated sandbox service. Do not run it inside api or drawing.

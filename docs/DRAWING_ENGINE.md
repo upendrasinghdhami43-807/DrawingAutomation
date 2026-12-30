@@ -33,7 +33,7 @@ upload ─► parse ─► known type? ─ yes ─► solver  ConstructionPlan
 | Parse an upload | Yes, fast model | Escalate to strong model if confidence is low |
 | Compose an unknown construction | Yes, strong model | One repair retry with the check errors |
 | Evaluate and check | No | Pure Python |
-| Narration | Template first; AI only for translation or rephrasing | Cached |
+| Narration | Templates in `en`, `hi`, `ne` stored with each solver; AI only for composed plans | Curated narration costs no AI text |
 | Voice | Yes, TTS model | Cached by content hash |
 | Answer a mid-drawing question | Yes, fast model | Gets plan + current step as context |
 
@@ -150,6 +150,10 @@ Adding an op needs: a model, an evaluator, a renderer case and tests.
 ```
 
 Action types are namespaced (`draw.*`). Future subjects add `dsa.*` and `code.*` without changing the player timeline.
+
+## Languages
+
+English (`en`), Hindi (`hi`) and Nepali (`ne`). Every curated step has a `title` and `say` in all three, and a test fails if one is missing. Point labels (A, B, C) and numbers stay the same in every language. Composed plans and answers are written by the model in the student's language. The JSON examples below show English only.
 
 ## Solvers
 

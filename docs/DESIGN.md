@@ -59,7 +59,11 @@ On phones the side panel becomes a bottom sheet and landscape is suggested.
 
 **Upload**: drop zone and text box → processing → confirm form → player.
 **Library**: documents by chapter, page viewer.
-**Admin**: tables for questions and review items; question editor with live preview.
+**Admin**: key entry, then tables for questions and review items; question editor with live preview.
+
+**Header (all screens)**: language switch `English | हिन्दी | नेपाली`, remembered for the browser. No login or sign-up buttons.
+
+**First use of voice, Ask or Upload**: a small dialog with one "I am 18 or older" tick.
 
 ## Component states
 

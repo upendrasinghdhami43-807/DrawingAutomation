@@ -8,31 +8,29 @@ PostgreSQL 18. The SQL below is the design; the real schema is created by Alembi
 subjects ─< chapters ─< topics ─< questions ─< lessons ─< lesson_sessions ─< lesson_events
                  │                                 │              └────────< messages
 documents ─< document_links >─ chapters            └─< lesson_step_audio >─ audio_clips
-users ─< auth_sessions, lesson_sessions, uploads ─> lessons
-ai_calls, review_items, feedback
+visitors ─< lesson_sessions, uploads ─> lessons
+ai_calls, review_items, feedback, rate_limit_hits
 ```
+
+There are **no user accounts**. A visitor is a random browser token with no name, email or password.
 
 ## Schema
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS citext;
-
-CREATE TABLE users (
+CREATE TABLE visitors (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
-  email citext NOT NULL UNIQUE,
-  password_hash text NOT NULL,
-  display_name text NOT NULL,
-  role text NOT NULL DEFAULT 'student' CHECK (role IN ('student','admin')),
-  adult_confirmed_at timestamptz NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
+  token_hash bytea NOT NULL UNIQUE,
+  language text NOT NULL DEFAULT 'en' CHECK (language IN ('en','hi','ne')),
+  adult_confirmed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  last_seen_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE auth_sessions (
-  token_hash bytea PRIMARY KEY,
-  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
-  expires_at timestamptz NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
+CREATE TABLE rate_limit_hits (
+  key text NOT NULL,
+  at timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX ON rate_limit_hits (key, at);
 
 CREATE TABLE subjects (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
@@ -86,7 +84,6 @@ CREATE TABLE documents (
   page_count int NOT NULL,
   visibility text NOT NULL DEFAULT 'private' CHECK (visibility IN ('private','published')),
   rights_note text,
-  uploaded_by uuid REFERENCES users,
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (visibility = 'private' OR rights_note IS NOT NULL)
 );
@@ -102,7 +99,7 @@ CREATE TABLE document_links (
 CREATE TABLE lessons (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
   question_id uuid REFERENCES questions ON DELETE SET NULL,
-  owner_id uuid REFERENCES users ON DELETE CASCADE,  -- NULL = shared curated lesson
+  visitor_id uuid REFERENCES visitors ON DELETE CASCADE,  -- NULL = shared curated lesson
   params jsonb NOT NULL DEFAULT '{}',
   script jsonb NOT NULL,
   script_version int NOT NULL,
@@ -132,15 +129,15 @@ CREATE TABLE lesson_step_audio (
 
 CREATE TABLE lesson_sessions (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
-  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  visitor_id uuid NOT NULL REFERENCES visitors ON DELETE CASCADE,
   lesson_id uuid NOT NULL REFERENCES lessons ON DELETE CASCADE,
-  language text NOT NULL DEFAULT 'en',
+  language text NOT NULL DEFAULT 'en' CHECK (language IN ('en','hi','ne')),
   last_step_id text,
   speed numeric(3,2) NOT NULL DEFAULT 1.0,
   completed_at timestamptz,
   started_at timestamptz NOT NULL DEFAULT now()
 );
-CREATE INDEX ON lesson_sessions (user_id, started_at DESC);
+CREATE INDEX ON lesson_sessions (visitor_id, started_at DESC);
 
 CREATE TABLE lesson_events (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -153,7 +150,7 @@ CREATE INDEX ON lesson_events (lesson_session_id, id);
 
 CREATE TABLE ai_calls (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
-  user_id uuid REFERENCES users ON DELETE SET NULL,
+  visitor_id uuid REFERENCES visitors ON DELETE SET NULL,
   purpose text NOT NULL CHECK (purpose IN ('parse','compose','answer','narrate','tts')),
   model text NOT NULL,
   prompt_version text NOT NULL,
@@ -167,7 +164,7 @@ CREATE TABLE ai_calls (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX ON ai_calls (created_at);
-CREATE INDEX ON ai_calls (user_id, created_at);
+CREATE INDEX ON ai_calls (visitor_id, created_at);
 
 CREATE TABLE messages (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
@@ -183,7 +180,7 @@ CREATE INDEX ON messages (lesson_session_id, created_at);
 
 CREATE TABLE uploads (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
-  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  visitor_id uuid NOT NULL REFERENCES visitors ON DELETE CASCADE,
   storage_key text,
   mime_type text,
   size_bytes int,
@@ -196,21 +193,20 @@ CREATE TABLE uploads (
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (storage_key IS NOT NULL OR text_prompt IS NOT NULL)
 );
-CREATE INDEX ON uploads (user_id, created_at DESC);
+CREATE INDEX ON uploads (visitor_id, created_at DESC);
 
 CREATE TABLE review_items (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
   lesson_id uuid NOT NULL REFERENCES lessons ON DELETE CASCADE,
   reason text NOT NULL,
   status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','approved','rejected')),
-  reviewer_id uuid REFERENCES users,
   notes text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE feedback (
   id uuid PRIMARY KEY DEFAULT uuidv7(),
-  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  visitor_id uuid NOT NULL REFERENCES visitors ON DELETE CASCADE,
   lesson_id uuid NOT NULL REFERENCES lessons ON DELETE CASCADE,
   step_id text,
   rating smallint NOT NULL CHECK (rating IN (-1, 1)),
@@ -223,7 +219,8 @@ CREATE TABLE feedback (
 
 - "Notes database" = `documents` + `document_links`; the PDF files themselves live in file storage, not in table rows.
 - Audio, images and videos are never stored as database blobs; only their `storage_key`.
-- `lessons.content_hash` = SHA-256 of canonical JSON of (question or plan, params, engine version, and `owner_id` for private lessons).
-- Every AI call writes one `ai_calls` row, including failures.
-- Deleting a user cascades to their sessions, messages, uploads and private lessons. A job deletes the related files and clears `prompt`/`response` of their `ai_calls` rows.
+- `lessons.content_hash` = SHA-256 of canonical JSON of (question or plan, params, engine version, and `visitor_id` for private lessons).
+- Every AI call writes one `ai_calls` row, including failures. Monthly and daily spend are sums over `ai_calls.cost_usd`.
+- "Delete my data" removes the visitor, which cascades to sessions, messages, uploads and private lessons. A job deletes the related files and clears `prompt`/`response` of their `ai_calls` rows.
+- Visitors inactive for 180 days are deleted the same way. Old `rate_limit_hits` rows are removed daily.
 - Catalogue seed data lives in `data/catalogue/*.yaml` and is loaded by an idempotent command keyed on `code`.

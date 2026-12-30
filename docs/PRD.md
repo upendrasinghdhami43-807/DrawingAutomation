@@ -10,8 +10,10 @@ A web app with a live whiteboard tutor. The student opens a topic map, picks a q
 
 ## Users
 
-- **Student** (main): first-year BE (Computer, IT, Software, Electronics, Civil) following the Pokhara University syllabus. Aged 18 or older.
-- **Admin** (the owner): adds notes and questions, reviews AI-made drawings, watches AI cost.
+About 10 to 20 people.
+
+- **Student** (main): first-year BE (Computer, IT, Software, Electronics, Civil) following the Pokhara University syllabus. Aged 18 or older. **Free, with no sign-up or sign-in.**
+- **Admin** (the owner): adds notes and questions, reviews AI-made drawings, watches AI cost. Unlocks admin pages with a secret key.
 
 ## Core objective (build this first)
 
@@ -28,7 +30,7 @@ Everything else is added on top of this.
 | F3 | Play, pause, next/previous step, jump to step, speed 0.5×–2× | 2 |
 | F4 | Scaling: true mm, scales 1:1 / 1:2 / 2:1, zoom and pan | 2 |
 | F5 | Change dimensions and redraw | 4 |
-| F6 | Voice narration with captions (English; Nepali and Hindi optional) | 5 |
+| F6 | Voice narration with captions in Hindi, Nepali and English | 5 |
 | F7 | Ask a question during drawing by text or voice; drawing pauses, AI answers and highlights, then resumes | 6 |
 | F8 | Saved lessons, prompts and questions; replay a past session | 6 |
 | F9 | Notes, syllabus and past papers viewer linked to chapters | 7 |
@@ -38,8 +40,9 @@ Everything else is added on top of this.
 | F13 | Development, sections, oblique, perspective, symbols, lettering | 10 |
 | F14 | Export the sheet as SVG/PNG/PDF at A4 or A3; export a lesson as video | 11 |
 | F15 | New subjects: DSA, Java, engineering automation | 12 |
+| F16 | Language switch (Hindi, Nepali, English) for buttons, narration and answers | 3, 5 |
 
-Accounts (email and password) arrive in Phase 3.
+There are no user accounts. History belongs to the browser: clearing cookies or changing device loses it.
 
 ## Main flows
 
@@ -55,7 +58,8 @@ Accounts (email and password) arrive in Phase 3.
 - Live multi-user classrooms.
 - A CAD editor or AutoCAD file import/export.
 - Native mobile apps (the web app is responsive).
-- Payments.
+- User accounts, sign-up and social login.
+- Payment gateway, subscriptions or ads. The product is free.
 - Image-generation models for technical figures.
 
 ## Non-functional requirements
@@ -64,7 +68,8 @@ Accounts (email and password) arrive in Phase 3.
 - First token of a mid-drawing answer within 3 s (p90).
 - Animation stays smooth (60 fps) on a mid-range laptop.
 - Usable on a phone in landscape.
-- A daily AI budget limit that cannot be exceeded.
+- AI spending of 2 to 5 US dollars per month, with a hard cap at 5 that cannot be exceeded.
+- Everything runs in Docker.
 
 ## Success measures
 
@@ -84,7 +89,6 @@ The PDFs in `Drawing notes/` include other authors' work (for example a solution
 ## Assumptions to confirm
 
 1. Applied Geometry is built first, then Orthographic.
-2. Narration starts in English; Nepali and Hindi follow.
-3. "Scaling" means F4 and F5.
-4. Students are 18+ (required by the Gemini API terms).
-5. The repository is private.
+2. "Scaling" means F4 and F5.
+3. Students are 18+ (required by the Gemini API terms). AI features ask once for an "I am 18 or older" tick.
+4. Owner decisions are recorded in `../progress/DECISIONS.md`.

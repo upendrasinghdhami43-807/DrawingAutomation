@@ -27,6 +27,24 @@ Notes:
 | One mid-drawing answer (text) | 3,000 input, 300 output, fast | $0.002 |
 | One upload composed by the strong model | 6,000 input, 5,000 output | $0.05 |
 
+### Monthly budget: 2 to 5 US dollars
+
+Estimate for 20 users:
+
+| Use | Assumption | Per month |
+|---|---|---|
+| Mid-drawing answers | 400 answers | $0.70 |
+| Uploads | 40, all composed by the strong model | $1.90 |
+| New voice clips | 20 lessons-in-a-language of 2 minutes | $0.72 |
+| **Total** | | **about $3.30** |
+
+How to stay inside it:
+- Hard caps: `AI_MONTHLY_BUDGET_USD=5.00`, `AI_DAILY_BUDGET_USD=0.50`. Also set a spending limit or prepaid credit on the Google side if offered.
+- Voice for all 22 Chapter 2 lessons in three languages is about $2.40 once. It is made only when first requested, then cached.
+- Answers are shown as text and read by the free browser voice. Server voice only when the student taps "Read aloud".
+- When the budget is used up, curated lessons, cached voice and browser speech keep working.
+- The owner pays Google; students never pay. Server hosting is a separate cost, not part of this budget.
+
 ### Settings
 
 - Structured output with a JSON schema for parse and compose.
@@ -44,7 +62,7 @@ Notes:
 
 ## File storage
 
-`Storage.put/get/delete/url`. Development: local folder. Production: any S3-compatible service (for example Cloudflare R2). Buckets are private; the api authorises and streams or signs URLs.
+`Storage.put/get/delete/url`. Development: a Docker volume. Production: the same volume with backups, or any S3-compatible service (for example Cloudflare R2). Files are private; the api authorises and streams or signs URLs.
 
 ## Browser speech
 
@@ -57,4 +75,4 @@ SSH remote for pushing; GitHub Actions for CI. See `SETUP.md`.
 
 ## Later
 
-Email (verification, password reset) and Google sign-in. Until then, the admin resets passwords with a command-line script. No payments in version 1, so no payment webhooks.
+Nothing planned for accounts or payments: the owner has ruled out sign-in and a payment gateway.

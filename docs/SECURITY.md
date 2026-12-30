@@ -1,35 +1,39 @@
-# Authentication and security
+# Security
 
-## Authentication
+## No accounts
 
-- Email and password. Passwords hashed with Argon2id (`pwdlib`). Google sign-in may be added later.
-- Random 256-bit session token in a cookie (`HttpOnly`, `Secure`, `SameSite=Lax`); the database stores only its SHA-256 hash. No JWT: sessions can be revoked at once.
-- 14-day expiry. A new token on login; delete it on logout.
-- Same error for "wrong password" and "unknown email".
-- The first admin is promoted with a command-line script, never through the API.
+- Students never sign up or sign in. A random 256-bit `visitor` cookie (`HttpOnly`, `Secure`, `SameSite=Lax`) keeps their history; the database stores only its SHA-256 hash.
+- No name, email or password is collected.
+
+## Owner access
+
+- Admin pages are unlocked with `ADMIN_KEY` (20+ random characters, from `.env`), compared in constant time.
+- Success sets a signed `admin` cookie (`HttpOnly`, `Secure`, `SameSite=Strict`) for 8 hours. Changing the key ends all admin cookies.
+- The key is never logged, stored in the database or sent back.
 
 ## Authorisation
 
-Deny by default. Every query for user data filters by `user_id`. Another user's object returns 404. Admin routes use one shared dependency.
+Deny by default. Every query for history, lessons or uploads filters by `visitor_id`. Another visitor's object returns 404. Admin routes use one shared dependency.
 
 ## Web protection
 
-- CSRF: `SameSite=Lax`, required `X-Requested-With` header, `Origin` check.
+- CSRF: `SameSite`, required `X-Requested-With` header, `Origin` check.
 - No CORS headers (same origin).
 - Headers: CSP, HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`.
 - Render AI text as plain text or sanitised Markdown. Never inject AI or user strings as HTML or SVG markup.
 
-## Rate limits (stored in PostgreSQL)
+## Rate limits and spending (stored in PostgreSQL)
 
-| Action | Limit |
-|---|---|
-| Login | 5 per minute per IP and per email |
-| Register | 3 per hour per IP |
-| Mid-drawing question | 20 per hour per user |
-| Upload | 5 per day per user |
-| New lesson with changed params | 30 per hour per user or IP |
+A visitor can clear cookies, so IP limits and the budget caps are the real protection. IP limits are generous because a class may share one Wi-Fi.
 
-Plus `AI_DAILY_BUDGET_USD`: checked before every AI call.
+| Action | Per visitor | Per IP |
+|---|---|---|
+| Mid-drawing question | 20 per hour | 100 per day |
+| Upload | 2 per day, 10 per month | 30 per day |
+| New lesson with changed params | 30 per hour | 100 per hour |
+| Admin unlock | | 5 per 15 minutes |
+
+`AI_MONTHLY_BUDGET_USD` (5) and `AI_DAILY_BUDGET_USD` (0.50) are checked before every AI call, counting the expected cost of the new call.
 
 ## Uploads
 
@@ -44,7 +48,7 @@ Plus `AI_DAILY_BUDGET_USD`: checked before every AI call.
 - No `eval`, `exec`, `pickle` or dynamic import of model output.
 - Tutor prompt stays on the lesson and engineering topics.
 - Use the **paid** Gemini tier for student data: free-tier content may be used by Google to improve its products.
-- The Gemini API terms require developers and likely users to be 18 or older. Registration requires that confirmation, and the site is not aimed at minors. Because curated lessons are open without login and make no live AI call, keep it that way.
+- The Gemini API terms require developers and likely users to be 18 or older. Voice, questions and uploads ask once for an "I am 18 or older" tick, and the site is not aimed at minors. Curated lessons make no live AI call without it.
 
 ## Secrets
 
@@ -57,7 +61,7 @@ Plus `AI_DAILY_BUDGET_USD`: checked before every AI call.
 - HTTPS only in production. Daily encrypted database backups with a tested restore.
 - Do not log passwords, tokens, keys or full prompts.
 - A privacy page says what is stored (questions, uploads, history) and that text and images are sent to Google's API.
-- Account deletion removes personal data and files.
+- "Delete my data" removes the browser's history, uploads and files.
 
 ## Content rights
 
