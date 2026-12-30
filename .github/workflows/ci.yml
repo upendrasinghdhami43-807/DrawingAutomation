@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment and permissions for container UID 1000
+        run: |
+          cp .env.example .env
+          sudo chown -R 1000:1000 .
+
+      - name: Build Docker images
+        run: docker compose build api drawing web
+
+      - name: Sync Python workspace dependencies
+        run: docker compose run --rm --no-deps api uv sync --all-packages --frozen
+
+      - name: Install web dependencies
+        run: docker compose run --rm --no-deps web pnpm install --frozen-lockfile
+
+      - name: Python lint, format and typecheck
+        run: |
+          docker compose run --rm --no-deps api uv run --no-sync ruff check .
+          docker compose run --rm --no-deps api uv run --no-sync ruff format --check .
+          docker compose run --rm --no-deps api uv run --no-sync pyright
+
+      - name: Python tests with PostgreSQL
+        run: docker compose run --rm api uv run --no-sync pytest
+
+      - name: Service healthcheck smoke test
+        run: |
+          docker compose up -d db api drawing
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8100/healthz && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8100/healthz
+          docker compose exec -T api python3 -c 'import urllib.request; r = urllib.request.urlopen("http://drawing:8001/healthz"); assert r.status == 200'
+
+      - name: Web lint, typecheck, test and build
+        run: |
+          docker compose run --rm --no-deps web pnpm --filter web lint
+          docker compose run --rm --no-deps web pnpm --filter web typecheck
+          docker compose run --rm --no-deps web pnpm --filter web test
+          docker compose run --rm --no-deps web pnpm --filter web build
+
+      - name: Tear down containers
+        if: always()
+        run: docker compose down -v

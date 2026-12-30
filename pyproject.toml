@@ -1,0 +1,47 @@
+[project]
+name = "drawing-automation-workspace"
+version = "0.1.0"
+description = "DrawingAutomation Python workspace"
+requires-python = ">=3.13"
+
+[tool.uv.workspace]
+members = ["packages/contracts", "services/api", "services/drawing"]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28",
+  "pyright[nodejs]>=1.1.390",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "ruff>=0.9",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["Drawing notes", "var", "node_modules", ".next"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["api", "contracts", "drawing"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+venvPath = "/opt"
+venv = "venv"
+include = ["packages", "services"]
+extraPaths = [
+  "packages/contracts/src",
+  "services/api/src",
+  "services/drawing/src",
+]
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "services"]
+addopts = "--import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+cache_dir = "/tmp/pytest_cache"

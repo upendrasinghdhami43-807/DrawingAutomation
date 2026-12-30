@@ -17,10 +17,10 @@ The demo lessons live in `apps/web/src/lib/demo/`. They are temporary: the API r
 ## Phase 0: Foundation
 - [x] 0.1 `git init`; `.gitignore` first (must ignore `Drawing notes/`, `*.pdf`, `.env`, `node_modules/`, `.venv/`, `var/`). Check: `git status` shows no PDF.
 - [x] 0.2 Copy planning docs, create the private GitHub repo `DrawingAutomation`, add the SSH remote, push. Check: files visible on GitHub.
-- [ ] 0.3 `docker/python.Dockerfile`, `compose.yaml`, uv workspace with `contracts`, `api`, `drawing`; `/healthz` in both services. Check: both return 200 from containers.
-- [ ] 0.4 `docker/web.Dockerfile` and a Next.js app in `apps/web`. Check: home page loads on port 3100.
-- [ ] 0.5 PostgreSQL service, `.env.example`, config classes. Check: api connects.
-- [ ] 0.6 Ruff, Pyright, pytest, ESLint, Vitest in containers, and GitHub Actions CI using the same Compose commands. Check: CI green.
+- [x] 0.3 `docker/python.Dockerfile`, `compose.yaml`, uv workspace with `contracts`, `api`, `drawing`; `/healthz` in both services. Check: both return 200 from containers.
+- [x] 0.4 `docker/web.Dockerfile` and a Next.js app in `apps/web`. Check: home page loads on port 3100.
+- [x] 0.5 PostgreSQL service, `.env.example`, config classes. Check: api connects.
+- [x] 0.6 Ruff, Pyright, pytest, ESLint, Vitest in containers, and GitHub Actions CI using the same Compose commands. Check: CI green.
 
 ## Phase 1: Engine core (core objective)
 - [ ] 1.1 Contracts: `ConstructionPlan`, `LessonScript`. Check: example in `DRAWING_ENGINE.md` validates.

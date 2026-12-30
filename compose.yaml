@@ -1,6 +1,52 @@
 name: drawingautomation
 
+x-python: &python
+  build: {context: docker, dockerfile: python.Dockerfile}
+  volumes: [".:/app", "venv:/opt/venv", "storage:/data"]
+  init: true
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql+psycopg://drawing:${POSTGRES_PASSWORD:?}@db:5432/drawing
+  DRAWING_SERVICE_URL: http://drawing:8001
+  DRAWING_SERVICE_TOKEN: ${DRAWING_SERVICE_TOKEN:?}
+  ADMIN_KEY: ${ADMIN_KEY:?}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  AI_MONTHLY_BUDGET_USD: ${AI_MONTHLY_BUDGET_USD:-5.00}
+  AI_DAILY_BUDGET_USD: ${AI_DAILY_BUDGET_USD:-0.50}
+  STORAGE_LOCAL_DIR: /data
+
 services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: drawing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: drawing
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U drawing"]
+      interval: 5s
+      retries: 20
+
+  api:
+    <<: *python
+    command: uv run --no-sync uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    environment: *api-env
+    ports: ["127.0.0.1:${API_PORT:-8100}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  drawing:
+    <<: *python
+    command: uv run --no-sync uvicorn drawing.main:app --host 0.0.0.0 --port 8001 --reload
+    environment:
+      DRAWING_SERVICE_TOKEN: ${DRAWING_SERVICE_TOKEN:?}
+      AI_PROVIDER: ${AI_PROVIDER:-fake}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_MODEL_FAST: ${AI_MODEL_FAST:-gemini-3.5-flash-lite}
+      AI_MODEL_STRONG: ${AI_MODEL_STRONG:-gemini-helium}
+      AI_MODEL_TTS: ${AI_MODEL_TTS:-gemini-3.8-flash-lite-tts}
+
   web:
     build: {context: docker, dockerfile: web.Dockerfile}
     command: pnpm --filter web dev
@@ -12,6 +58,7 @@ services:
       - pnpm_store:/pnpm-store
     ports: ["127.0.0.1:${WEB_PORT:-3100}:3000"]
     environment:
+      API_INTERNAL_URL: http://api:8000
       NEXT_TELEMETRY_DISABLED: "1"
     init: true
 
@@ -22,10 +69,14 @@ services:
     working_dir: /app
     environment:
       HOME: /tmp
-    volumes: [".:/app"]
+    volumes: [".:/app", "uv_cache:/tmp/.cache/uv"]
     command: uv run --no-project --with pypdfium2 --with pillow python scripts/render_manual_pages.py
 
 volumes:
+  pgdata:
+  venv:
+  storage:
+  uv_cache:
   node_modules:
   web_node_modules:
   next_cache:
