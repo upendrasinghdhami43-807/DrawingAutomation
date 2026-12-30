@@ -1,0 +1,28 @@
+# Source notes: third-party content, never commit
+Drawing notes/
+*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local data
+var/
+*.log
+.DS_Store
