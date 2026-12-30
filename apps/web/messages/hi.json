@@ -26,10 +26,13 @@
     "sortMarks": "परीक्षा अंक के अनुसार",
     "draw": "बनाएँ",
     "soon": "जल्द आ रहा है",
+    "manualPage": "पृष्ठ {page}",
+    "manualPages": "पृष्ठ {from}–{to}",
     "noResults": "आपकी खोज से कोई प्रश्न नहीं मिला।"
   },
   "player": {
     "back": "विषय",
+    "manual": "पुस्तिका हल",
     "demo": "डेमो पाठ",
     "play": "चलाएँ",
     "pause": "रोकें",
@@ -120,6 +123,18 @@
     "progress": "चरण {current} / {total}",
     "done": "पूरा हुआ",
     "clear": "मेरा इतिहास मिटाएँ"
+  },
+  "manual": {
+    "back": "विषय",
+    "badge": "हल पुस्तिका (केवल स्थानीय)",
+    "page": "पुस्तिका पृष्ठ {page}",
+    "pages": "पुस्तिका पृष्ठ {from}–{to}",
+    "draw": "व्हाइटबोर्ड खोलें",
+    "previous": "पिछला",
+    "next": "अगला",
+    "imageAlt": "{title} के लिए हल पुस्तिका पृष्ठ {page}",
+    "missing": "पुस्तिका के पृष्ठ चित्र अभी स्थानीय रूप से बने नहीं हैं। चलाएँ: docker compose --profile tools run --rm manual-pages",
+    "whiteboardSoon": "व्हाइटबोर्ड पाठ जल्द आ रहा है"
   },
   "notFound": { "title": "पाठ नहीं मिला", "back": "विषय सूची पर लौटें" }
 }

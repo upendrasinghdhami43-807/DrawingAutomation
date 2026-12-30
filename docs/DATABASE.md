@@ -223,4 +223,4 @@ CREATE TABLE feedback (
 - Every AI call writes one `ai_calls` row, including failures. Monthly and daily spend are sums over `ai_calls.cost_usd`.
 - "Delete my data" removes the visitor, which cascades to sessions, messages, uploads and private lessons. A job deletes the related files and clears `prompt`/`response` of their `ai_calls` rows.
 - Visitors inactive for 180 days are deleted the same way. Old `rate_limit_hits` rows are removed daily.
-- Catalogue seed data lives in `data/catalogue/*.yaml` and is loaded by an idempotent command keyed on `code`.
+- Catalogue seed data lives in `data/catalogue/*.json` and is loaded by an idempotent command keyed on `code`.

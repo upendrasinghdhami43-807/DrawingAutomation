@@ -38,7 +38,7 @@ const useMediaQuery = (query: string) =>
     () => false,
   );
 
-export function Player({ id }: { id: string }) {
+export function Player({ id, showManual = false }: { id: string; showManual?: boolean }) {
   const t = useTranslations("player");
   const locale = toLocale(useLocale());
   const lesson = findDemo(id)!;
@@ -179,6 +179,11 @@ export function Player({ id }: { id: string }) {
         <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-warning">
           {t("demo")}
         </span>
+        {showManual && (
+          <Link href={`/manual/${id}`} className="btn ml-auto">
+            {t("manual")}
+          </Link>
+        )}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">

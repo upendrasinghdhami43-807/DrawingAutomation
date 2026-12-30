@@ -8,7 +8,7 @@ import { toLocale } from "@/i18n/locales";
 import { chapters, type Chapter } from "@/lib/catalog";
 import { findDemo } from "@/lib/demo/lessons";
 
-export function TopicMap() {
+export function TopicMap({ showManual = false }: { showManual?: boolean }) {
   const t = useTranslations("learn");
   const locale = toLocale(useLocale());
   const [query, setQuery] = useState("");
@@ -74,19 +74,47 @@ export function TopicMap() {
                     {topic.code} {topic.title[locale]}
                   </h2>
                   <ul className="divide-y divide-line">
-                    {topic.questions.map((question) => (
-                      <li key={question.id} className="flex min-h-14 items-center gap-3 py-1">
-                        <span className="w-12 shrink-0 text-xs tabular-nums text-muted">{question.id}</span>
-                        <span className="flex-1">{question.title[locale]}</span>
-                        {findDemo(question.id) ? (
-                          <Link href={`/lesson/${question.id}`} className="btn btn-primary" aria-label={`${t("draw")}: ${question.title[locale]}`}>
-                            {t("draw")}
-                          </Link>
-                        ) : (
-                          <span className="text-xs text-muted">{t("soon")}</span>
-                        )}
-                      </li>
-                    ))}
+                    {topic.questions.map((question) => {
+                      const pageLabel =
+                        question.pages[0] === question.pages[1]
+                          ? t("manualPage", { page: question.pages[0] })
+                          : t("manualPages", { from: question.pages[0], to: question.pages[1] });
+                      const hasDemo = Boolean(findDemo(question.id));
+                      return (
+                        <li key={question.id} className="flex min-h-14 flex-wrap items-center gap-2 py-1 sm:gap-3">
+                          <span className="w-14 shrink-0 text-xs tabular-nums text-muted">{question.id}</span>
+                          {showManual ? (
+                            <Link href={`/manual/${question.id}`} className="min-w-40 flex-1 hover:text-primary hover:underline">
+                              {question.title[locale]}
+                            </Link>
+                          ) : (
+                            <span className="min-w-40 flex-1">{question.title[locale]}</span>
+                          )}
+                          <div className="flex shrink-0 items-center gap-2">
+                            {showManual && (
+                              <Link
+                                href={`/manual/${question.id}`}
+                                className="btn"
+                                aria-label={`${pageLabel}: ${question.title[locale]}`}
+                              >
+                                {pageLabel}
+                              </Link>
+                            )}
+                            {hasDemo ? (
+                              <Link
+                                href={`/lesson/${question.id}`}
+                                className="btn btn-primary"
+                                aria-label={`${t("draw")}: ${question.title[locale]}`}
+                              >
+                                {t("draw")}
+                              </Link>
+                            ) : (
+                              !showManual && <span className="text-xs text-muted">{t("soon")}</span>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               ))}

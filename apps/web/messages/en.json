@@ -26,10 +26,13 @@
     "sortMarks": "Exam marks",
     "draw": "Draw",
     "soon": "Coming soon",
+    "manualPage": "Page {page}",
+    "manualPages": "Pages {from}–{to}",
     "noResults": "No question matches your search."
   },
   "player": {
     "back": "Topics",
+    "manual": "Manual solution",
     "demo": "Demo lesson",
     "play": "Play",
     "pause": "Pause",
@@ -120,6 +123,18 @@
     "progress": "Step {current} of {total}",
     "done": "Completed",
     "clear": "Delete my history"
+  },
+  "manual": {
+    "back": "Topics",
+    "badge": "Solution manual (local only)",
+    "page": "Manual page {page}",
+    "pages": "Manual pages {from}–{to}",
+    "draw": "Open whiteboard",
+    "previous": "Previous",
+    "next": "Next",
+    "imageAlt": "Solution manual page {page} for {title}",
+    "missing": "Manual page images are not rendered locally yet. Run: docker compose --profile tools run --rm manual-pages",
+    "whiteboardSoon": "Whiteboard lesson coming soon"
   },
   "notFound": { "title": "Lesson not found", "back": "Back to topics" }
 }
