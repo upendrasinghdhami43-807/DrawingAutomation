@@ -9,7 +9,8 @@
 | 2026-12-30 | Languages: Hindi, Nepali and English |
 | 2026-12-30 | AI budget: 2 to 5 US dollars per month |
 | 2026-12-30 | About 10 to 20 users |
-| 2026-12-30 | Private GitHub repository; push every commit over SSH |
+| 2026-12-30 | Private GitHub repository over SSH; commit and push only when needed (replaces "push every commit") |
+| 2026-12-30 | Front end first (screens, features, buttons), then backend and database |
 
 ## How the plan applies them
 

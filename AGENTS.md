@@ -14,12 +14,12 @@ The docs are the contract. If code must differ, ask, then update the doc in the 
 
 ## Work loop
 
-1. Take one task. State what you will change and write it in `progress/STATUS.md`; commit and push.
+1. Take one task. State what you will change and write it in `progress/STATUS.md`.
 2. Implement only that task.
 3. Run the checks in `docs/SETUP.md`. Show real output; never claim a test passed without running it.
-4. After each step, update `progress/STATUS.md`, commit and **push** (`wip:` if unfinished). You may run out of tokens at any moment.
-5. When the task passes: tick it, update `progress/STATUS.md` and `progress/LOG.md`, commit and push. Conventional Commits (`feat(engine): add trisect solver`).
-6. Stop and report at the end of each phase.
+4. After each step, update `progress/STATUS.md`. You may run out of tokens at any moment.
+5. When the task passes: tick it, update `progress/STATUS.md` and `progress/LOG.md`, commit. Conventional Commits (`feat(engine): add trisect solver`).
+6. Push when a feature works or before stopping, not after every change. Stop and report at the end of each phase.
 
 Never force-push or rewrite history.
 

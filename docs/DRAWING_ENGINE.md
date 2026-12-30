@@ -138,7 +138,7 @@ Adding an op needs: a model, an evaluator, a renderer case and tests.
   "steps": [
     {
       "id": "s1",
-      "title": "Draw line AB",
+      "title": {"en": "Draw line AB"},
       "narration": {"en": "Draw a horizontal line AB, 100 millimetres long."},
       "actions": [
         {"type": "draw.segment", "id": "AB", "from": [60, 60], "to": [160, 60],

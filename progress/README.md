@@ -20,8 +20,10 @@ This folder lets a new agent or model continue the work if the previous one stop
 
 Tokens can run out without warning, so **write down first, work second**.
 
-1. Before a task: fill in "In progress" in `STATUS.md` (task, steps, files), commit and push.
-2. After each step: tick it, commit and push. Use `wip:` if the task is not finished.
-3. After the task: tick it in `../docs/IMPLEMENTATION.md`, clear "In progress", set the next task, add one line to `LOG.md`, commit and push.
+1. Before a task: fill in "In progress" in `STATUS.md` (task, steps, files).
+2. After each step: tick it in `STATUS.md`.
+3. After the task: tick it in `../docs/IMPLEMENTATION.md`, clear "In progress", set the next task, add one line to `LOG.md`, commit.
+
+Push only when a feature works or before you stop. Uncommitted work stays on disk for the next agent.
 
 Keep `STATUS.md` under 60 lines. Never write keys, passwords or personal data here.

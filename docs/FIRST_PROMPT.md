@@ -20,18 +20,21 @@ Owner rules: run everything in Docker (not the laptop's Python, Node or
 PostgreSQL). Free, no sign-in, no payment gateway. Hindi, Nepali and English.
 AI spending under 5 US dollars per month.
 
-Now do the rest of Phase 0 only (check which tasks are already ticked):
+The front end is already built in apps/web with demo lessons; do not rebuild it.
+Now do the backend: tasks 0.3, 0.5 and 0.6, then Phase 1 (check which tasks are
+already ticked):
 - .gitignore keeps "Drawing notes/", PDFs and .env out of git. Keep it that way.
 - The GitHub repository is private, over SSH:
   git@github.com:upendrasinghdhami43-807/DrawingAutomation.git
   If a push fails, tell me and wait.
 - Record progress in progress/ before and during each task, so another agent can
   continue if you run out of tokens.
-- Commit in small steps and push every commit. Never force-push.
+- Commit at milestones. Push only when something works, not after every change.
+  Never force-push.
 
 For every task: say what you will change, do it, run its check, show the real
-result, tick it in docs/IMPLEMENTATION.md, commit and push. Stop at the end of
-Phase 0, report, and wait for my review. Ask me when something is unclear.
+result, tick it in docs/IMPLEMENTATION.md and commit. Stop at the end of each
+phase, report, and wait for my review. Ask me when something is unclear.
 ```
 
 ## If an agent stopped halfway

@@ -1,6 +1,18 @@
 # Implementation plan
 
-Do tasks in order. Small commits, each pushed; a task may need several. A task is done only when its **check** passes; then tick the box. Record progress in [`../progress/`](../progress/README.md) before and during each task. Run everything in Docker ([SETUP.md](SETUP.md)).
+Do tasks in order. Commit at meaningful milestones and push only when something works, not after every change. A task is done only when its **check** passes; then tick the box. Keep [`../progress/`](../progress/README.md) up to date. Run everything in Docker ([SETUP.md](SETUP.md)).
+
+**Order changed by the owner: the front end comes first** (Phase F), then the backend and database.
+
+## Phase F: Front end with demo lessons (done)
+- [x] F.1 `docker/web.Dockerfile`, `compose.yaml` (web), Next.js app, `en`/`hi`/`ne`. Check: home page loads on port 3100.
+- [x] F.2 Whiteboard player with demo lessons: play, pause, steps, speed, zoom, scale, tools, voice, captions, export. Check: timeline and geometry unit tests.
+- [x] F.3 Topic map, question list, dimension form. Check: map to finished drawing in the browser.
+- [x] F.4 Upload, library, history, ask panel as screens; anything needing the backend says so. Check: every screen works in three languages.
+
+Owner review of the screens comes next, then the backend: 0.3, 0.5, 0.6 and Phase 1.
+
+The demo lessons live in `apps/web/src/lib/demo/`. They are temporary: the API replaces them when Phases 1 and 3 are done. Tasks 0.4, 2.x and part of 3.4 are covered by Phase F.
 
 ## Phase 0: Foundation
 - [x] 0.1 `git init`; `.gitignore` first (must ignore `Drawing notes/`, `*.pdf`, `.env`, `node_modules/`, `.venv/`, `var/`). Check: `git status` shows no PDF.

@@ -4,25 +4,17 @@ Updated: 2026-12-30
 
 ## Now
 
-Phase 0 (Foundation). Planning is done. **There is no application code yet.**
+The front end (Phase F) is built. Waiting for the owner to review the screens at <http://localhost:3100> (`docker compose up web`).
 
-**Next task:** 0.3 in [IMPLEMENTATION.md](../docs/IMPLEMENTATION.md): Docker setup and the Python services.
+**Next task:** backend, tasks 0.3, 0.5, 0.6, then Phase 1 in [IMPLEMENTATION.md](../docs/IMPLEMENTATION.md).
 
 ## In progress
 
 Nothing.
 
-<!-- Use this shape:
-Task: 0.3 Docker setup and Python services
-Steps:
-- [x] docker/python.Dockerfile
-- [ ] compose.yaml
-Files: docker/, compose.yaml
-Last check run and result:
-Notes for the next agent:
--->
-
 ## Done
+
+- Front end: home, topic map, player, upload, notes, history; `en`/`hi`/`ne`; 3 demo lessons (2.1-01 to 2.1-03). Lint, type check, 11 tests and production build pass.
 
 - 0.1 git and `.gitignore`
 - 0.2 planning documents pushed to GitHub
@@ -35,5 +27,8 @@ Notes for the next agent:
 
 ## Good to know
 
+- Demo lessons are in `apps/web/src/lib/demo/lessons.ts`. The player expects the shape in `apps/web/src/lib/lesson/types.ts`; start the backend contracts (task 1.1) from it. The demo places drawings on the sheet in the browser.
+- Not built yet: admin screens, AI answers, question reading, server voice, published notes. Screens that need them say so.
+- Hindi and Nepali text has not been checked by a native speaker.
 - Run everything in Docker ([SETUP.md](../docs/SETUP.md)). Do not use Python, Node or PostgreSQL installed on the laptop.
 - Git runs on the laptop and pushes over SSH.

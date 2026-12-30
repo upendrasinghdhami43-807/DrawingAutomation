@@ -4,7 +4,14 @@
 
 The only things needed on the laptop are Docker with Compose, and Git with an SSH key for pushing.
 
-The files below are created in tasks 0.3 to 0.5. Commands work after Phase 0 is complete.
+**Today only the `web` service exists.** `compose.yaml` and the commands for `api`, `drawing`, `worker`, `db` and `e2e` below are the target for the backend tasks. Web checks that work now:
+
+```bash
+docker compose run --rm web pnpm --filter web lint
+docker compose run --rm web pnpm --filter web typecheck
+docker compose run --rm web pnpm --filter web test
+docker compose run --rm web pnpm --filter web build
+```
 
 ## `docker/python.Dockerfile`
 
@@ -102,6 +109,7 @@ services:
       - pnpm_store:/pnpm-store
     environment:
       API_INTERNAL_URL: http://api:8000
+      NEXT_TELEMETRY_DISABLED: "1"
     ports: ["127.0.0.1:${WEB_PORT:-3100}:3000"]
     init: true
 

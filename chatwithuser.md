@@ -1,6 +1,6 @@
 # Chat with user: DrawingAutomation
 
-Status: plan approved. `/chatend` not yet received.
+Status: **chat ended** (`/chatend`, 2026-12-30). Planning is in `docs/`; coding has started.
 
 ## Chat 1: the request
 
@@ -36,6 +36,16 @@ Status: plan approved. `/chatend` not yet received.
 - Hindi, Nepali and English.
 - AI budget 2 to 5 US dollars per month.
 - About 10 to 20 users.
+
+## Chat 5: end of chat, start coding
+
+- Start coding.
+- Commit and push only when needed, not for every small change.
+- Build the front end first (clear UI: which features and buttons), then a strong backend and database.
+
+## Final summary
+
+Build a free, no-sign-in web tutor that draws Engineering Drawing questions step by step, in Hindi, Nepali and English, for about 10 to 20 students. Everything runs in Docker. AI budget is 2 to 5 US dollars per month. Order of work: front end, then backend and database, then AI features.
 
 ## Decisions proposed (open to change)
 

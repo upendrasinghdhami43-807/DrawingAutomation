@@ -2,7 +2,7 @@
 
 A live whiteboard tutor for first-year Engineering Drawing. Pick a question from the topic map and watch it constructed step by step, with voice, speed control, zoom, and questions in the middle. Free, no sign-in, in Hindi, Nepali and English.
 
-**Status:** planning done, no application code yet. See [progress/STATUS.md](progress/STATUS.md).
+**Status:** the front end works with three demo lessons (Chapter 2.1). The backend is not built yet. See [progress/STATUS.md](progress/STATUS.md).
 
 ## Parts
 
@@ -15,17 +15,15 @@ A live whiteboard tutor for first-year Engineering Drawing. Pick a question from
 
 Docker with Compose, and Git. Everything else runs in containers.
 
-## Quick start (after Phase 0)
+## Quick start
 
 ```bash
-cp .env.example .env
 docker compose build
-docker compose run --rm --no-deps api uv sync --all-packages
-docker compose run --rm --no-deps web pnpm install
-docker compose up
+docker compose run --rm web pnpm install
+docker compose up web
 ```
 
-Then open <http://localhost:3100>. Database setup and all commands: [docs/SETUP.md](docs/SETUP.md).
+Then open <http://localhost:3100>. All commands: [docs/SETUP.md](docs/SETUP.md).
 
 ## Documents
 
