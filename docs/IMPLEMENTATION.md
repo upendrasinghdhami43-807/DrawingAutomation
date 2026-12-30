@@ -4,7 +4,7 @@ Do tasks in order. One task = one commit = one push. A task is done only when it
 
 ## Phase 0: Foundation
 - [x] 0.1 `git init`; `.gitignore` first (must ignore `Drawing notes/`, `*.pdf`, `.env`, `node_modules/`, `.venv/`, `var/`). Check: `git status` shows no PDF.
-- [ ] 0.2 Copy planning docs, create the private GitHub repo `DrawingAutomation`, add the SSH remote, push. Check: files visible on GitHub.
+- [x] 0.2 Copy planning docs, create the private GitHub repo `DrawingAutomation`, add the SSH remote, push. Check: files visible on GitHub.
 - [ ] 0.3 uv workspace with `contracts`, `api`, `drawing`; `/healthz` in both services. Check: both return 200.
 - [ ] 0.4 pnpm + Next.js app in `apps/web`. Check: home page builds.
 - [ ] 0.5 `compose.yaml` with PostgreSQL, `.env.example`, config classes. Check: api connects.

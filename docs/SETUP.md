@@ -103,9 +103,9 @@ pnpm --filter web gen:api      # regenerate types after API changes
 
 ## GitHub over SSH
 
-SSH on this machine already authenticates to GitHub as `upendrasinghdhami43-807`. SSH can push but cannot create a repository. Create an empty **private** repository named `DrawingAutomation` (no README) on github.com, or run `gh auth login` first. Then:
+SSH on this machine authenticates to GitHub as `upendrasinghdhami43-807`. The private repository exists and `origin` is set:
 
 ```bash
-git remote add origin git@github.com:upendrasinghdhami43-807/DrawingAutomation.git
-git push -u origin main
+git remote -v    # git@github.com:upendrasinghdhami43-807/DrawingAutomation.git
+git push
 ```
